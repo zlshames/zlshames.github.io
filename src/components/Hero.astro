@@ -12,15 +12,12 @@ import { site } from "../data/site";
   <div class="intro" data-intro>
     <h1>Zach{" "}<br />Shames</h1>
     <p class="lead">
-      I help security teams get more out of their threat intelligence, and turn feedback into real-world product decisions.
+      I help security teams get more out of their threat intelligence, and turn feedback into <span class="together">real-world</span> product decisions.
     </p>
     <p class="role">
       Sr. Solutions Architect, Threat Intelligence Engineering at Securonix. Creator of{" "}<a href={site.links.bluebubbles}>BlueBubbles</a>. Based in Annapolis, Maryland.
     </p>
   </div>
-  <p class="caption">
-    That's me, in 20,000 strokes. <button type="button" data-redraw>Draw it again</button>
-  </p>
   <img
     class="still"
     src="/portrait-still.webp"
@@ -78,20 +75,13 @@ import { site } from "../data/site";
     font-weight: 520;
   }
 
+  .together {
+    white-space: nowrap;
+  }
+
   .role {
     margin-top: 1rem;
     max-width: 33em;
-  }
-
-  .caption {
-    font-size: var(--text-small);
-  }
-
-  .caption button {
-    padding-block: 0.6rem;
-    font-weight: 600;
-    text-decoration: underline 2px;
-    text-underline-offset: 0.2em;
   }
 
   .still {
@@ -108,17 +98,6 @@ import { site } from "../data/site";
     width: auto;
     max-width: 58vw;
     max-height: 100%;
-  }
-
-  :global(html:not(.js)) .caption button,
-  :global(html.no-strokes) .caption button {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .caption button {
-      display: none;
-    }
   }
 
   @media (width < 900px) {
@@ -139,8 +118,7 @@ import { site } from "../data/site";
       margin-top: 0.9em;
     }
 
-    .role,
-    .caption {
+    .role {
       display: none;
     }
 

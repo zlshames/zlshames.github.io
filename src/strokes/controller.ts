@@ -13,7 +13,6 @@ const WIDE = 900;
 const INTRO_MS = 2600;
 /** Empty share of the portrait image above the hair. */
 const HEADROOM = 0.14;
-const REDRAW_MS = 3200;
 
 function required<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -109,7 +108,7 @@ export async function startStrokes(): Promise<void> {
   let lastTime = 0;
   let clock = 0;
   let needsDraw = true;
-  let playback: { start: number; duration: number; from: number } | null = null;
+  let introStart: number | null = null;
 
   const measure = () => {
     const viewport = pinned.offsetHeight;
@@ -171,15 +170,14 @@ export async function startStrokes(): Promise<void> {
     const target = stageAt(timeline, window.scrollY);
     if (reduceMotion.matches) {
       stage = Math.round(target);
-      playback = null;
-    } else if (playback && target < 0.05) {
-      const t = (now - playback.start) / playback.duration;
-      const eased = easeInOut(Math.min(Math.max(t, 0), 1));
-      // The intro plays noise -> portrait. A redraw goes out and comes back.
-      stage = playback.from === 1 ? 1 - eased : Math.sin(eased * Math.PI) * 0.999;
-      if (t >= 1) playback = null;
+      introStart = null;
+    } else if (introStart !== null && target < 0.05) {
+      // On load, the noise settles into the portrait.
+      const t = Math.min(Math.max((now - introStart) / INTRO_MS, 0), 1);
+      stage = 1 - easeInOut(t);
+      if (t === 1) introStart = null;
     } else {
-      playback = null;
+      introStart = null;
       stage += (target - stage) * (1 - Math.exp(-dt * 7));
       if (Math.abs(target - stage) < 0.0005) stage = target;
     }
@@ -222,17 +220,12 @@ export async function startStrokes(): Promise<void> {
     });
   });
 
-  document.querySelector("[data-redraw]")?.addEventListener("click", () => {
-    if (reduceMotion.matches || playback) return;
-    playback = { start: performance.now(), duration: REDRAW_MS, from: 0 };
-  });
-
   canvas.addEventListener("webglcontextlost", () => root.classList.add("no-strokes"));
 
   root.classList.add("strokes-ready");
   requestAnimationFrame((now) => {
     lastTime = now;
-    playback = { start: now + 150, duration: INTRO_MS, from: 1 };
+    introStart = now + 150;
     frame(now);
   });
 }
