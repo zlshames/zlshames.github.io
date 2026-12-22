@@ -2,7 +2,6 @@
 import { site } from "../data/site";
 
 const links = [
-  ...(site.email ? [{ label: "Email", href: `mailto:${site.email}` }] : []),
   { label: "LinkedIn", href: site.links.linkedin },
   { label: "GitHub", href: site.links.github },
 ];

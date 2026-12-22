@@ -23,11 +23,6 @@ npm run dev
 - `src/strokes/` is the drawing: formations, shaders, renderer, and the scroll timeline.
 - `scripts/engrave.mjs` turns a photo cutout into strokes, the no-WebGL fallback and the share image.
 
-## Contact email
-
-Set `PUBLIC_CONTACT_EMAIL` to add an email link to the contact section. Locally, put it in `.env`
-(see `.env.example`). For the live site, add it as a repository variable of the same name.
-
 ## Deploying
 
 Pushing to `master` runs `.github/workflows/deploy.yml`. This needs **Settings → Pages → Source** set
