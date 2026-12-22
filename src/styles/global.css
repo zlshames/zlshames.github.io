@@ -1,0 +1,141 @@
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+/*
+ * The palette is taken from the portrait photo: the sky behind it, the ink and
+ * white of the shirt pocket, and the pink shirt over the shoulder.
+ */
+:root {
+  --sky: #7ab8f5;
+  --sky-pale: #e4f1fd;
+  --ink: #0b1736;
+  --ink-soft: #42506f;
+  --chalk: #ffffff;
+  --pink: #d12f7a;
+
+  --font: "Mona Sans Variable", system-ui, sans-serif;
+
+  --text-small: 0.9375rem;
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-title: clamp(2rem, 1.3rem + 3.1vw, 4rem);
+
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--sky);
+  color: var(--ink);
+  font: 420 var(--text-body) / 1.55 var(--font);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+h1,
+h2,
+.display {
+  font-stretch: 125%;
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-title);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s;
+}
+
+a:hover {
+  text-decoration-color: var(--pink);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.4;
+}
+
+/* Opaque sections that slide over the drawing. */
+.sheet {
+  position: relative;
+  z-index: 1;
+  background: var(--chalk);
+  padding: var(--section) var(--gutter);
+}
+
+.wrap {
+  max-width: 84rem;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

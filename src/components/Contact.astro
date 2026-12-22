@@ -1,0 +1,52 @@
+---
+import { site } from "../data/site";
+
+const links = [
+  ...(site.email ? [{ label: "Email", href: `mailto:${site.email}` }] : []),
+  { label: "LinkedIn", href: site.links.linkedin },
+  { label: "GitHub", href: site.links.github },
+];
+---
+
+<footer class="contact" id="contact">
+  <h2>Say hello</h2>
+  <ul>
+    {
+      links.map(({ label, href }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>
+
+<style>
+  .contact {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 2rem var(--gutter) 46svh;
+  }
+
+  h2 {
+    margin-left: -0.04em;
+    font-size: clamp(3.25rem, 13vw, 14rem);
+    font-weight: 820;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.25rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    list-style: none;
+    font-size: var(--text-lead);
+    font-weight: 620;
+  }
+</style>

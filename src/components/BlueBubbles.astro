@@ -1,0 +1,76 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="bluebubbles" id="bluebubbles" aria-labelledby="bluebubbles-title">
+  <div class="text">
+    <h2 id="bluebubbles-title">BlueBubbles</h2>
+    <p class="lead">
+      iMessage on Android, Windows and Linux. I started it in 2019, it's open source, and I still
+      maintain it.
+    </p>
+    <p>
+      About 20,000 people use it every day. That's roughly one for every stroke in this drawing.
+    </p>
+    <p>
+      I lead a small, rotating team of developers through all of it: reverse engineering, API
+      design, a central server, the client apps and the data that keeps them in sync.
+    </p>
+    <p class="links">
+      <a href={site.links.bluebubbles}>Visit bluebubbles.app</a>
+      <a href={site.links.bluebubblesRepo}>See the code</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .bluebubbles {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: 120svh;
+    padding: 4rem var(--gutter);
+  }
+
+  .text {
+    display: grid;
+    gap: 1.25rem;
+    width: min(39vw, 34rem);
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.75rem, 5.4vw, 5.25rem);
+  }
+
+  .lead {
+    font-weight: 520;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    font-weight: 640;
+  }
+
+  @media (width < 900px) {
+    .bluebubbles {
+      /* The drawing takes up the space above the text; see controller.ts. */
+      align-items: flex-start;
+      min-height: 0;
+      padding-block: 54svh 5rem;
+    }
+
+    .text {
+      width: 100%;
+      gap: 0.9rem;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.5rem, 12.4vw, 5.25rem);
+    }
+  }
+</style>

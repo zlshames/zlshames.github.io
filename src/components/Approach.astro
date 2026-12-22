@@ -1,0 +1,143 @@
+---
+import { approach } from "../data/resume";
+---
+
+<section class="approach" id="work" data-approach aria-labelledby="approach-title">
+  <div class="pin" data-approach-pin>
+    <div class="text" data-approach-text>
+      <h2 id="approach-title">Where the field meets the product</h2>
+      <ol>
+        {
+          approach.map((step, i) => (
+            <li data-step data-active={i === 0 ? "" : undefined}>
+              <button type="button" class="display">
+                {step.name}
+              </button>
+              <div class="detail">
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach {
+    position: relative;
+    z-index: 1;
+    /* One screen to stand on, plus scroll distance for each step. */
+    height: 340svh;
+  }
+
+  .pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100svh;
+    padding: 2rem var(--gutter);
+  }
+
+  .text {
+    width: min(38vw, 34rem);
+  }
+
+  h2 {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-lead);
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  ol {
+    list-style: none;
+  }
+
+  li button {
+    display: block;
+    padding-block: 0.12em;
+    font-size: clamp(2.75rem, 5.6vw, 6rem);
+    text-align: left;
+    color: color-mix(in oklab, var(--ink) 55%, var(--sky));
+    transition: color 0.35s;
+  }
+
+  li button:hover,
+  li[data-active] button {
+    color: var(--ink);
+  }
+
+  .detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.55s var(--ease-out),
+      opacity 0.35s;
+  }
+
+  .detail p {
+    overflow: hidden;
+    max-width: 31em;
+    font-weight: 480;
+  }
+
+  .detail p::after {
+    content: "";
+    display: block;
+    height: 1rem;
+  }
+
+  li[data-active] .detail,
+  :global(html:not(.js)) .detail,
+  :global(html.no-strokes) .detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  :global(html:not(.js)) .approach,
+  :global(html.no-strokes) .approach,
+  :global(html:not(.js)) .pin,
+  :global(html.no-strokes) .pin {
+    height: auto;
+  }
+
+  /* Without the drawing there is nothing to step through, so show every step. */
+  :global(html:not(.js)) li button,
+  :global(html.no-strokes) li button {
+    color: var(--ink);
+    pointer-events: none;
+  }
+
+  @media (width < 900px) {
+    .pin {
+      align-items: flex-end;
+      padding-block: 0 1.25rem;
+    }
+
+    .text {
+      width: 100%;
+    }
+
+    h2 {
+      margin-bottom: 0.4rem;
+      font-size: 1.125rem;
+    }
+
+    li button {
+      font-size: clamp(2.1rem, min(11.5vw, 6svh), 4rem);
+    }
+
+    .detail p {
+      line-height: 1.45;
+    }
+
+    .detail p::after {
+      height: 0.6rem;
+    }
+  }
+</style>

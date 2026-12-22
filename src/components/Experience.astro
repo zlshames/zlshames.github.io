@@ -1,0 +1,202 @@
+---
+import { currentRole, earlierRoles, platforms } from "../data/resume";
+---
+
+<section class="sheet experience" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <div class="now">
+      <div class="sticky">
+        <h2 id="experience-title">I stay, and I&nbsp;follow&nbsp;through</h2>
+        <p class="lead">
+          I joined ThreatQuotient in 2017, while I was still in college. More than nine years and one
+          acquisition later, I'm still here.
+        </p>
+        <p class="more">
+          Staying means living with my own decisions, so I build things to last and look after them
+          once they ship. Today I'm the only person in ThreatQ's Solutions Architect function, and
+          teams across the company count on me for it.
+        </p>
+        <p class="role">
+          <strong>{currentRole.title}</strong><br />
+          {currentRole.company}, {currentRole.dates}
+        </p>
+      </div>
+      <dl>
+        {
+          currentRole.work.map((item) => (
+            <div>
+              <dt>With {item.with}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <h3>Before that</h3>
+    <ul class="earlier">
+      {
+        earlierRoles.map((role) => (
+          <li>
+            <h4>{role.title}</h4>
+            <p class="where">
+              {role.company}, {role.dates}
+            </p>
+            <p>{role.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="sheet platforms" aria-labelledby="platforms-title">
+  <div class="wrap">
+    <h2 id="platforms-title">50+ platforms, and counting</h2>
+    <p class="lead">Some of what I've integrated, evaluated or built on.</p>
+    <dl>
+      {
+        platforms.map(({ group, names }) => (
+          <div>
+            <dt>{group}</dt>
+            <dd>
+              <ul>
+                {names.map((name) => (
+                  <li>{name}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+
+  .now {
+    display: grid;
+    gap: 3rem clamp(3rem, 8vw, 8rem);
+  }
+
+  .now .lead {
+    margin-top: 1.75rem;
+  }
+
+  .more {
+    margin-top: 1.25rem;
+    max-width: 34em;
+  }
+
+  .role {
+    margin-top: 1.75rem;
+    color: var(--ink-soft);
+  }
+
+  .role strong {
+    color: var(--ink);
+    font-weight: 680;
+  }
+
+  .now dl > div {
+    padding-block: 1.75rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .now dt {
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+
+  .now dd {
+    margin-top: 0.5rem;
+    max-width: 38em;
+  }
+
+  h3 {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    font-size: var(--text-lead);
+    font-weight: 680;
+  }
+
+  .earlier {
+    display: grid;
+    gap: 2rem 3rem;
+    margin-top: 1.5rem;
+    list-style: none;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 680;
+    line-height: 1.35;
+  }
+
+  .where {
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .platforms {
+    background: var(--sky-pale);
+  }
+
+  .platforms .lead {
+    margin-top: 1rem;
+  }
+
+  .platforms dl {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .platforms dl > div {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid color-mix(in oklab, var(--ink) 25%, transparent);
+  }
+
+  .platforms dt {
+    color: var(--ink-soft);
+  }
+
+  .platforms ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1em 1.1em;
+    list-style: none;
+    font-size: clamp(1.35rem, 1rem + 1.5vw, 2.25rem);
+    font-stretch: 112%;
+    font-weight: 680;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  @media (width >= 900px) {
+    .now {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .now h2 {
+      font-size: clamp(2.5rem, 4.4vw, 4rem);
+    }
+
+    .sticky {
+      position: sticky;
+      top: 4rem;
+      align-self: start;
+    }
+
+    .earlier {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .platforms dl > div {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+<section class="sheet" id="about" aria-labelledby="about-title">
+  <div class="wrap grid">
+    <h2 id="about-title">Still building after hours</h2>
+    <div class="text">
+      <p class="lead">
+        I've been writing code since high school, and I still do nearly every day, for work and for
+        fun.
+      </p>
+      <p>
+        I have a B.S. in Computer Science from James Madison University, with a minor in Computer
+        Information Systems. AI coding agents are part of how I build now, and I advise on applied
+        AI at work.
+      </p>
+      <p>
+        My newest side project is Neature Time, an app that helps you spend less time on a screen
+        and more of it outside. Away from the keyboard, I'm into motorsports, hockey, and
+        gaming.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 2rem clamp(3rem, 8vw, 8rem);
+  }
+
+  .text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 38rem;
+  }
+
+  @media (width >= 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>
